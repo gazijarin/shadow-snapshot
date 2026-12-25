@@ -2,13 +2,19 @@
 
 a platformer where the level is made of real shadows on your wall.
 
-<img src="docs/main.jpg" width="600" alt="the game projected on a wall. a small pixel character runs along the shadows of toy blocks, books and a robot on a turntable.">
+<table>
+<tr>
+<td rowspan="2"><img src="docs/main.jpg" width="370" alt="the game projected on a wall. a small pixel character runs along the shadows of toy blocks, books and a robot on a turntable."></td>
+<td><img src="docs/snapshot.gif" width="396" alt="one block, frozen three times, makes a staircase"></td>
+</tr>
+<tr>
+<td><img src="docs/title.png" width="396" alt="title card: gazi's cave, a shadow play"></td>
+</tr>
+</table>
 
 put things in front of a projector. their shadows become the ground. press a button and the shadow freezes into a platform that stays after you take the object away.
 
-![one block, frozen three times, makes a staircase](docs/snapshot.gif)
-
-*red = a shadow. purple = a frozen one.*
+*in the clip: red = a shadow, purple = a frozen one.*
 
 ## try it on your computer
 
@@ -67,7 +73,7 @@ when it's connected, the "no camera" message in the game goes away.
 4. press **tab**. the red should sit right on top of the real shadows. press **tab** again to hide it.
 5. save in touchdesigner
 
-![the four white squares on the wall, seen by the webcam](docs/calibrate.jpg)
+<p><img src="docs/calibrate.jpg" width="480" alt="the four white squares on the wall, seen by the webcam"></p>
 
 **play**
 
@@ -97,14 +103,21 @@ when it's connected, the "no camera" message in the game goes away.
 | calibrate | c | start |
 | full screen | f11 | |
 
-![title card: gazi's cave, a shadow play](docs/title.png)
-
 there are two modes:
 
 - **ride**: the game starts here. ride the moving shadows and grab as many sunbeams as you can in 60 seconds. don't touch the rock when the cave closes. this one needs shadows to stand on, so it's best with the real setup.
 - **levels**: five small puzzles with a few snapshots each, then free play.
 
-![ride mode, with the cave closing in](docs/ride.png)
+<table>
+<tr>
+<td><img src="docs/ride.png" width="383" alt="ride mode, with the cave closing in"></td>
+<td><img src="docs/character.png" width="383" alt="character sheet with poses and colors"></td>
+</tr>
+<tr>
+<td align="center">ride mode, as the cave closes</td>
+<td align="center">the character sheet (press <b>4</b>)</td>
+</tr>
+</table>
 
 ## how it works
 
@@ -134,10 +147,6 @@ touchdesigner straightens the webcam picture, shrinks it to 160 × 90, and marks
 | how dark counts as a shadow | `RATIO` in the `shadow_sender` node in touchdesigner |
 
 one rule: keep your colors bright. the webcam sees dark colors as shadows.
-
-press **4** in the game to see the character sheet:
-
-![character sheet with poses and colors](docs/character.png)
 
 **use something other than touchdesigner.** send 1,800 bytes to `127.0.0.1:9001` over udp, once per frame. that's 160 × 90 bits, top row first, 1 = shadow. `tools/mock_shadows.py` is a tiny example. run it while the game is open:
 
